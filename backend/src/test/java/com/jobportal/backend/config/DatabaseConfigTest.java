@@ -41,7 +41,7 @@ class DatabaseConfigTest {
 
     @Test
     void rejectsCloudOverridesBeforeOpeningPool() {
-        for (String mode : new String[]{"local", "test", "compose", "production"}) {
+        for (String mode : new String[] { "local", "test", "compose", "production" }) {
             MockEnvironment env = new MockEnvironment()
                     .withProperty("app.environment", mode)
                     .withProperty("spring.datasource.url", "jdbc:postgresql://cloud.example.com:5432/talentsync")
@@ -49,5 +49,26 @@ class DatabaseConfigTest {
                     .withProperty("spring.datasource.password", "example");
             assertThrows(IllegalStateException.class, () -> new DatabaseConfig().dataSource(env));
         }
+    }
+
+    @Test
+    void previewUsesDevelopAndExcludesOtherProfiles() {
+        MockEnvironment env = new MockEnvironment().withProperty("app.environment", "preview")
+                .withProperty("spring.datasource.url", "jdbc:postgresql://db.example.org:5432/app")
+                .withProperty("spring.datasource.username", "example")
+                .withProperty("spring.datasource.password", "example")
+                .withProperty("app.cors.allowed-origins", "https://preview.example.org")
+                .withProperty("RENDER_GIT_BRANCH", "main");
+        env.setActiveProfiles("preview");
+        DatabaseConfig config = new DatabaseConfig();
+        assertThrows(IllegalStateException.class, () -> config.dataSource(env));
+        env.setProperty("RENDER_GIT_BRANCH", "develop");
+        try (var pool = config.dataSource(env)) {
+            assertTrue(pool.getJdbcUrl().contains("db.example.org"));
+        }
+        env.setActiveProfiles("preview", "prod");
+        assertThrows(IllegalStateException.class, () -> config.dataSource(env));
+        assertThrows(IllegalStateException.class,
+                () -> DatabaseConfig.checkTarget("preview", "jdbc:postgresql://localhost:5432/talentsync"));
     }
 }

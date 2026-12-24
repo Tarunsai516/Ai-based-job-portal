@@ -48,7 +48,8 @@ public class DataInitializer implements CommandLineRunner {
 
         @Override
         public void run(String... args) throws Exception {
-                if (!"production".equals(environment) && userRepository.count() == 0) {
+                if (("local".equals(environment) || "compose".equals(environment) || "test".equals(environment))
+                                && userRepository.count() == 0) {
                         seedUsersAndJobs();
                         logger.info(">>> Database initialized with default user accounts and jobs!");
                 }
