@@ -8,6 +8,7 @@ export default function FilterSidebar({ filters, setFilters, onClose }) {
       : [...filters.types, type];
     setFilters({ ...filters, types: nextTypes });
   };
+  const handleEmploymentTypeChange = (type) => { const types = filters.employmentTypes || []; setFilters({ ...filters, employmentTypes: types.includes(type) ? types.filter(t => t !== type) : [...types, type] }); };
 
   const handleExperienceChange = (exp) => {
     const nextExp = filters.experience.includes(exp)
@@ -19,6 +20,7 @@ export default function FilterSidebar({ filters, setFilters, onClose }) {
   const clearAll = () => {
     setFilters({
       types: [],
+      employmentTypes: [],
       experience: [],
       location: '',
       aiOnly: false
@@ -45,14 +47,12 @@ export default function FilterSidebar({ filters, setFilters, onClose }) {
         </div>
         <button
           onClick={() => setFilters({ ...filters, aiOnly: !filters.aiOnly })}
-          className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-205 ease-in-out focus:outline-none ${
-            filters.aiOnly ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-600'
-          }`}
+          className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-205 ease-in-out focus:outline-none ${filters.aiOnly ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-600'
+            }`}
         >
           <span
-            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-205 ease-in-out ${
-              filters.aiOnly ? 'translate-x-5' : 'translate-x-0'
-            }`}
+            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-205 ease-in-out ${filters.aiOnly ? 'translate-x-5' : 'translate-x-0'
+              }`}
           />
         </button>
       </div>
@@ -68,10 +68,11 @@ export default function FilterSidebar({ filters, setFilters, onClose }) {
           className="block w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-xs placeholder-gray-400 dark:placeholder-gray-500 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 transition-colors"
         />
       </div>
+      <div className="space-y-2"><h4 className="block text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-300">Employment type</h4>{['Full-time', 'Part-time', 'Internship', 'Contract'].map(type => <label key={type} className="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 cursor-pointer"><input type="checkbox" checked={(filters.employmentTypes || []).includes(type)} onChange={() => handleEmploymentTypeChange(type)} />{type}</label>)}</div>
 
       {/* Job Type Checkboxes */}
       <div className="space-y-2">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Job Type</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">WORK ARRANGEMENT</label>
         <div className="space-y-2">
           {['Remote', 'Hybrid', 'Onsite'].map((type) => (
             <label key={type} className="flex items-center space-x-2 text-xs font-medium text-gray-700 dark:text-gray-300 cursor-pointer">

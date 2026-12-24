@@ -61,6 +61,25 @@ class JobServiceTest {
     }
 
     @Test
+    void createJob_mapsEmploymentType() {
+        sampleJobRequest.setEmploymentType("Internship");
+        when(jobRepository.save(any(Job.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        JobResponse response = jobService.createJob(sampleJobRequest);
+        assertEquals("Internship", response.getEmploymentType());
+    }
+
+    @Test
+    void updateJob_updatesAndPreservesEmploymentType() {
+        sampleJob.setEmploymentType("Internship");
+        sampleJobRequest.setEmploymentType("Contract");
+        when(jobRepository.findById(1L)).thenReturn(Optional.of(sampleJob));
+        when(jobRepository.save(any(Job.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        assertEquals("Contract", jobService.updateJob(1L, sampleJobRequest).getEmploymentType());
+        sampleJobRequest.setEmploymentType(null);
+        assertEquals("Contract", jobService.updateJob(1L, sampleJobRequest).getEmploymentType());
+    }
+
+    @Test
     void getJobById_success() {
         when(jobRepository.findById(1L)).thenReturn(Optional.of(sampleJob));
 

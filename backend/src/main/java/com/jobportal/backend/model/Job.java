@@ -8,14 +8,23 @@ import java.util.List;
 
 @Entity
 @Table(name = "jobs", indexes = {
-    @Index(name = "idx_job_title", columnList = "title"),
-    @Index(name = "idx_job_location", columnList = "location"),
-    @Index(name = "idx_job_type", columnList = "type"),
-    @Index(name = "idx_job_status", columnList = "status"),
-    @Index(name = "idx_job_recruiter_id", columnList = "recruiterId"),
-    @Index(name = "idx_job_created_at", columnList = "createdAt")
+        @Index(name = "idx_job_title", columnList = "title"),
+        @Index(name = "idx_job_location", columnList = "location"),
+        @Index(name = "idx_job_type", columnList = "type"),
+        @Index(name = "idx_job_status", columnList = "status"),
+        @Index(name = "idx_job_recruiter_id", columnList = "recruiterId"),
+        @Index(name = "idx_job_created_at", columnList = "createdAt")
 })
 public class Job {
+    private String employmentType;
+
+    public String getEmploymentType() {
+        return employmentType;
+    }
+
+    public void setEmploymentType(String employmentType) {
+        this.employmentType = employmentType;
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -64,13 +73,14 @@ public class Job {
     private LocalDateTime createdAt = LocalDateTime.now();
     private LocalDateTime updatedAt;
 
-    public Job() {}
+    public Job() {
+    }
 
     public Job(Long id, String companyId, String companyName, String companyLogo, String title,
-               String location, String salary, String experience, String type, String description,
-               List<String> skills, List<String> responsibilities, List<String> qualifications,
-               List<String> benefits, String recruiterId, String recruiterName, String recruiterEmail,
-               String postedTime, JobStatus status, LocalDateTime createdAt, LocalDateTime updatedAt) {
+            String location, String salary, String experience, String type, String description,
+            List<String> skills, List<String> responsibilities, List<String> qualifications,
+            List<String> benefits, String recruiterId, String recruiterName, String recruiterEmail,
+            String postedTime, JobStatus status, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.companyId = companyId;
         this.companyName = companyName;
@@ -100,68 +110,173 @@ public class Job {
     }
 
     // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getCompanyId() { return companyId; }
-    public void setCompanyId(String companyId) { this.companyId = companyId; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getCompanyName() { return companyName; }
-    public void setCompanyName(String companyName) { this.companyName = companyName; }
+    public String getCompanyId() {
+        return companyId;
+    }
 
-    public String getCompanyLogo() { return companyLogo; }
-    public void setCompanyLogo(String companyLogo) { this.companyLogo = companyLogo; }
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
+    }
 
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
+    public String getCompanyName() {
+        return companyName;
+    }
 
-    public String getLocation() { return location; }
-    public void setLocation(String location) { this.location = location; }
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
 
-    public String getSalary() { return salary; }
-    public void setSalary(String salary) { this.salary = salary; }
+    public String getCompanyLogo() {
+        return companyLogo;
+    }
 
-    public String getExperience() { return experience; }
-    public void setExperience(String experience) { this.experience = experience; }
+    public void setCompanyLogo(String companyLogo) {
+        this.companyLogo = companyLogo;
+    }
 
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public String getTitle() {
+        return title;
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-    public List<String> getSkills() { return skills; }
-    public void setSkills(List<String> skills) { this.skills = skills; }
+    public String getLocation() {
+        return location;
+    }
 
-    public List<String> getResponsibilities() { return responsibilities; }
-    public void setResponsibilities(List<String> responsibilities) { this.responsibilities = responsibilities; }
+    public void setLocation(String location) {
+        this.location = location;
+    }
 
-    public List<String> getQualifications() { return qualifications; }
-    public void setQualifications(List<String> qualifications) { this.qualifications = qualifications; }
+    public String getSalary() {
+        return salary;
+    }
 
-    public List<String> getBenefits() { return benefits; }
-    public void setBenefits(List<String> benefits) { this.benefits = benefits; }
+    public void setSalary(String salary) {
+        this.salary = salary;
+    }
 
-    public String getRecruiterId() { return recruiterId; }
-    public void setRecruiterId(String recruiterId) { this.recruiterId = recruiterId; }
+    public String getExperience() {
+        return experience;
+    }
 
-    public String getRecruiterName() { return recruiterName; }
-    public void setRecruiterName(String recruiterName) { this.recruiterName = recruiterName; }
+    public void setExperience(String experience) {
+        this.experience = experience;
+    }
 
-    public String getRecruiterEmail() { return recruiterEmail; }
-    public void setRecruiterEmail(String recruiterEmail) { this.recruiterEmail = recruiterEmail; }
+    public String getType() {
+        return type;
+    }
 
-    public String getPostedTime() { return postedTime; }
-    public void setPostedTime(String postedTime) { this.postedTime = postedTime; }
+    public void setType(String type) {
+        this.type = type;
+    }
 
-    public JobStatus getStatus() { return status; }
-    public void setStatus(JobStatus status) { this.status = status; }
+    public String getDescription() {
+        return description;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
+    }
+
+    public List<String> getResponsibilities() {
+        return responsibilities;
+    }
+
+    public void setResponsibilities(List<String> responsibilities) {
+        this.responsibilities = responsibilities;
+    }
+
+    public List<String> getQualifications() {
+        return qualifications;
+    }
+
+    public void setQualifications(List<String> qualifications) {
+        this.qualifications = qualifications;
+    }
+
+    public List<String> getBenefits() {
+        return benefits;
+    }
+
+    public void setBenefits(List<String> benefits) {
+        this.benefits = benefits;
+    }
+
+    public String getRecruiterId() {
+        return recruiterId;
+    }
+
+    public void setRecruiterId(String recruiterId) {
+        this.recruiterId = recruiterId;
+    }
+
+    public String getRecruiterName() {
+        return recruiterName;
+    }
+
+    public void setRecruiterName(String recruiterName) {
+        this.recruiterName = recruiterName;
+    }
+
+    public String getRecruiterEmail() {
+        return recruiterEmail;
+    }
+
+    public void setRecruiterEmail(String recruiterEmail) {
+        this.recruiterEmail = recruiterEmail;
+    }
+
+    public String getPostedTime() {
+        return postedTime;
+    }
+
+    public void setPostedTime(String postedTime) {
+        this.postedTime = postedTime;
+    }
+
+    public JobStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(JobStatus status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 
     // Builder
     public static Builder builder() {
@@ -191,27 +306,110 @@ public class Job {
         private LocalDateTime createdAt = LocalDateTime.now();
         private LocalDateTime updatedAt;
 
-        public Builder id(Long id) { this.id = id; return this; }
-        public Builder companyId(String companyId) { this.companyId = companyId; return this; }
-        public Builder companyName(String companyName) { this.companyName = companyName; return this; }
-        public Builder companyLogo(String companyLogo) { this.companyLogo = companyLogo; return this; }
-        public Builder title(String title) { this.title = title; return this; }
-        public Builder location(String location) { this.location = location; return this; }
-        public Builder salary(String salary) { this.salary = salary; return this; }
-        public Builder experience(String experience) { this.experience = experience; return this; }
-        public Builder type(String type) { this.type = type; return this; }
-        public Builder description(String description) { this.description = description; return this; }
-        public Builder skills(List<String> skills) { this.skills = skills; return this; }
-        public Builder responsibilities(List<String> responsibilities) { this.responsibilities = responsibilities; return this; }
-        public Builder qualifications(List<String> qualifications) { this.qualifications = qualifications; return this; }
-        public Builder benefits(List<String> benefits) { this.benefits = benefits; return this; }
-        public Builder recruiterId(String recruiterId) { this.recruiterId = recruiterId; return this; }
-        public Builder recruiterName(String recruiterName) { this.recruiterName = recruiterName; return this; }
-        public Builder recruiterEmail(String recruiterEmail) { this.recruiterEmail = recruiterEmail; return this; }
-        public Builder postedTime(String postedTime) { this.postedTime = postedTime; return this; }
-        public Builder status(JobStatus status) { this.status = status; return this; }
-        public Builder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
-        public Builder updatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; return this; }
+        public Builder id(Long id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder companyId(String companyId) {
+            this.companyId = companyId;
+            return this;
+        }
+
+        public Builder companyName(String companyName) {
+            this.companyName = companyName;
+            return this;
+        }
+
+        public Builder companyLogo(String companyLogo) {
+            this.companyLogo = companyLogo;
+            return this;
+        }
+
+        public Builder title(String title) {
+            this.title = title;
+            return this;
+        }
+
+        public Builder location(String location) {
+            this.location = location;
+            return this;
+        }
+
+        public Builder salary(String salary) {
+            this.salary = salary;
+            return this;
+        }
+
+        public Builder experience(String experience) {
+            this.experience = experience;
+            return this;
+        }
+
+        public Builder type(String type) {
+            this.type = type;
+            return this;
+        }
+
+        public Builder description(String description) {
+            this.description = description;
+            return this;
+        }
+
+        public Builder skills(List<String> skills) {
+            this.skills = skills;
+            return this;
+        }
+
+        public Builder responsibilities(List<String> responsibilities) {
+            this.responsibilities = responsibilities;
+            return this;
+        }
+
+        public Builder qualifications(List<String> qualifications) {
+            this.qualifications = qualifications;
+            return this;
+        }
+
+        public Builder benefits(List<String> benefits) {
+            this.benefits = benefits;
+            return this;
+        }
+
+        public Builder recruiterId(String recruiterId) {
+            this.recruiterId = recruiterId;
+            return this;
+        }
+
+        public Builder recruiterName(String recruiterName) {
+            this.recruiterName = recruiterName;
+            return this;
+        }
+
+        public Builder recruiterEmail(String recruiterEmail) {
+            this.recruiterEmail = recruiterEmail;
+            return this;
+        }
+
+        public Builder postedTime(String postedTime) {
+            this.postedTime = postedTime;
+            return this;
+        }
+
+        public Builder status(JobStatus status) {
+            this.status = status;
+            return this;
+        }
+
+        public Builder createdAt(LocalDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        public Builder updatedAt(LocalDateTime updatedAt) {
+            this.updatedAt = updatedAt;
+            return this;
+        }
 
         public Job build() {
             return new Job(id, companyId, companyName, companyLogo, title, location, salary, experience,

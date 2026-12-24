@@ -7,9 +7,11 @@ import { applicationService } from '../../services/applicationService';
 import { candidateService } from '../../services/candidateService';
 import { recommendationService } from '../../services/recommendationService';
 import { useAuth } from '../../context/AuthContext';
-import { HiLocationMarker, HiCurrencyDollar, HiBriefcase, HiMail, HiChevronLeft, HiShare,
+import {
+  HiLocationMarker, HiCurrencyDollar, HiBriefcase, HiMail, HiChevronLeft, HiShare,
   HiOutlineUser, HiOutlineChip, HiOutlineBriefcase, HiOutlineAcademicCap, HiOutlineTerminal,
-  HiPlus, HiTrash, HiCheck, HiDownload, HiRefresh, HiSparkles, HiDocumentText, HiQuestionMarkCircle, HiPencilAlt } from 'react-icons/hi';
+  HiPlus, HiTrash, HiCheck, HiDownload, HiRefresh, HiSparkles, HiDocumentText, HiQuestionMarkCircle, HiPencilAlt
+} from 'react-icons/hi';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 
 export default function JobDetails() {
@@ -334,7 +336,7 @@ export default function JobDetails() {
       )}
 
       <div className="space-y-7">
-        
+
         {/* Back Link */}
         <div>
           <button
@@ -354,9 +356,9 @@ export default function JobDetails() {
             <div className="space-y-1">
               <h4 className="eyebrow">{job.companyName}</h4>
               <h1 className="text-2xl md:text-3xl font-bold text-slate-950 dark:text-white leading-tight mt-1">{job.title}</h1>
-              
+
               <div className="flex flex-wrap gap-3 text-xs text-gray-500 pt-1">
-                <span className="font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">{job.type}</span>
+                <span className="font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">{[job.type, job.employmentType].filter(Boolean).join(' · ')}</span>
                 <span className="flex items-center"><HiLocationMarker className="mr-1 h-4 w-4" /> {job.location}</span>
                 <span className="flex items-center"><HiCurrencyDollar className="mr-1 h-4 w-4" /> {job.salary}</span>
                 <span className="flex items-center"><HiBriefcase className="mr-1 h-4 w-4" /> {job.experience}</span>
@@ -376,11 +378,10 @@ export default function JobDetails() {
               <button
                 onClick={openApplyPanel}
                 disabled={applied}
-                className={`flex-1 md:flex-none px-6 py-2.5 text-xs font-bold rounded-lg shadow-sm transition-all ${
-                  applied
-                    ? 'bg-slate-100 text-slate-400 border border-slate-250 cursor-not-allowed'
-                    : 'bg-primary hover:opacity-90 text-white hover:shadow-md hover:-translate-y-0.5'
-                }`}
+                className={`flex-1 md:flex-none px-6 py-2.5 text-xs font-bold rounded-lg shadow-sm transition-all ${applied
+                  ? 'bg-slate-100 text-slate-400 border border-slate-250 cursor-not-allowed'
+                  : 'bg-primary hover:opacity-90 text-white hover:shadow-md hover:-translate-y-0.5'
+                  }`}
               >
                 {applied ? 'Applied' : 'Apply with resume'}
               </button>
@@ -391,7 +392,7 @@ export default function JobDetails() {
         {showApplyPanel && user?.role?.toLowerCase() === 'seeker' && (
           <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto" role="dialog" aria-modal="true">
             <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800">
-              
+
               {/* Modal Top Header */}
               <div className="bg-white dark:bg-slate-900 border-b border-slate-150 dark:border-slate-800 px-6 py-4 flex items-center justify-between rounded-t-2xl z-10">
                 <div>
@@ -413,31 +414,28 @@ export default function JobDetails() {
               <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 px-6">
                 <button
                   onClick={() => setActiveApplyTab('apply')}
-                  className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${
-                    activeApplyTab === 'apply'
-                      ? 'border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 bg-white dark:bg-slate-900'
-                      : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
-                  }`}
+                  className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${activeApplyTab === 'apply'
+                    ? 'border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 bg-white dark:bg-slate-900'
+                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
+                    }`}
                 >
                   <span>🚀</span> Fast Apply
                 </button>
                 <button
                   onClick={() => setActiveApplyTab('tailor')}
-                  className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${
-                    activeApplyTab === 'tailor'
-                      ? 'border-purple-600 text-purple-600 dark:text-purple-400 dark:border-purple-400 bg-white dark:bg-slate-900'
-                      : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
-                  }`}
+                  className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${activeApplyTab === 'tailor'
+                    ? 'border-purple-600 text-purple-600 dark:text-purple-400 dark:border-purple-400 bg-white dark:bg-slate-900'
+                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
+                    }`}
                 >
                   <span>✍️</span> AI Resume Studio & Section Editor
                 </button>
                 <button
                   onClick={() => setActiveApplyTab('interview')}
-                  className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${
-                    activeApplyTab === 'interview'
-                      ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400 bg-white dark:bg-slate-900'
-                      : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
-                  }`}
+                  className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${activeApplyTab === 'interview'
+                    ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400 bg-white dark:bg-slate-900'
+                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
+                    }`}
                 >
                   <span>🎯</span> AI Interview Prep
                 </button>
@@ -585,7 +583,7 @@ export default function JobDetails() {
                     ───────────────────────────────────────────────────────────── */}
                     {activeApplyTab === 'tailor' && (
                       <div className="space-y-6">
-                        
+
                         {!tailorPreview ? (
                           <div className="bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-950/20 dark:to-indigo-950/20 border border-purple-200 dark:border-purple-800 rounded-2xl p-6 text-center space-y-4">
                             <div className="h-12 w-12 rounded-2xl bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300 flex items-center justify-center text-2xl mx-auto shadow-inner">
@@ -616,7 +614,7 @@ export default function JobDetails() {
                           </div>
                         ) : (
                           <div className="space-y-6">
-                            
+
                             {/* Summary of Improvements per Section */}
                             {tailorPreview.sectionImprovements && tailorPreview.sectionImprovements.length > 0 && (
                               <div className="bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-800/80 border border-indigo-100 dark:border-slate-700 rounded-2xl p-5 space-y-3">
@@ -1042,22 +1040,20 @@ export default function JobDetails() {
                                   <button
                                     type="button"
                                     onClick={() => setTailorFormat('docx')}
-                                    className={`px-4 py-2 text-xs font-bold rounded-lg border transition-all ${
-                                      tailorFormat === 'docx'
-                                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
-                                    }`}
+                                    className={`px-4 py-2 text-xs font-bold rounded-lg border transition-all ${tailorFormat === 'docx'
+                                      ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                                      }`}
                                   >
                                     📄 DOCX (Word)
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setTailorFormat('pdf')}
-                                    className={`px-4 py-2 text-xs font-bold rounded-lg border transition-all ${
-                                      tailorFormat === 'pdf'
-                                        ? 'bg-red-600 text-white border-red-600 shadow-sm'
-                                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
-                                    }`}
+                                    className={`px-4 py-2 text-xs font-bold rounded-lg border transition-all ${tailorFormat === 'pdf'
+                                      ? 'bg-red-600 text-white border-red-600 shadow-sm'
+                                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                                      }`}
                                   >
                                     📑 PDF Document
                                   </button>
@@ -1174,7 +1170,7 @@ export default function JobDetails() {
 
         {/* Job Body content */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          
+
           {/* Main Description */}
           <div className="lg:col-span-2 space-y-7 surface p-6 md:p-8">
             <div className="space-y-3">
@@ -1227,7 +1223,7 @@ export default function JobDetails() {
                 <img src={`https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80`} alt="Culture Video" className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
                 <div className="relative z-10 w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 group-hover:bg-accent transition-all duration-300 group-hover:scale-110 shadow-2xl">
-                   <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[18px] border-l-white border-b-[10px] border-b-transparent ml-2"></div>
+                  <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[18px] border-l-white border-b-[10px] border-b-transparent ml-2"></div>
                 </div>
                 <div className="absolute bottom-6 left-6 right-6">
                   <p className="text-white font-bold text-lg leading-tight">Hear directly from the engineering team you'll be joining.</p>
@@ -1281,7 +1277,7 @@ export default function JobDetails() {
                 )}
               </div>
             )}
-            
+
             {/* Required Skills card */}
             <div className="bg-white p-6 border border-gray-200 rounded-xl shadow-sm space-y-4">
               <h3 className="font-bold text-gray-905 text-sm">Required Technical Skills</h3>

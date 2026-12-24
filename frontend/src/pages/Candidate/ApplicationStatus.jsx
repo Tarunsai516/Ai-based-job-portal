@@ -7,31 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import EmptyState from '../../components/common/EmptyState';
 import { HiOutlineCheck, HiOutlineClock } from 'react-icons/hi';
 
-const buildStages = (status) => [
-  {
-    label: 'Application Submitted',
-    desc: 'Your profile was successfully delivered to the employer.',
-    done: true,
-  },
-  {
-    label: 'AI Resume Vetting',
-    desc: 'TalentSync AI parsed your resume and calculated your compatibility score.',
-    done: ['Shortlisted', 'Interviewing', 'Hired'].includes(status),
-    current: status === 'Applied',
-  },
-  {
-    label: 'Shortlisted by Recruiter',
-    desc: 'The hiring manager reviewed your profile and added you to the shortlist.',
-    done: ['Interviewing', 'Hired'].includes(status),
-    current: status === 'Shortlisted',
-  },
-  {
-    label: 'Interview Stage',
-    desc: 'You have been invited for a technical or HR interview.',
-    done: status === 'Hired',
-    current: status === 'Interviewing',
-  },
-];
+const buildStages = (status) => [{ label: status || 'Status unavailable', desc: 'Latest recorded status', current: true }];
 
 export default function ApplicationStatus() {
   const { user } = useAuth();
@@ -75,13 +51,13 @@ export default function ApplicationStatus() {
         {loading ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-pulse">
             <div className="space-y-3">
-              {[1,2,3].map(i => <div key={i} className="h-20 bg-gray-100 rounded-xl" />)}
+              {[1, 2, 3].map(i => <div key={i} className="h-20 bg-gray-100 rounded-xl" />)}
             </div>
             <div className="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-8 space-y-6">
               <div className="h-4 bg-gray-200 rounded w-1/2" />
               <div className="h-3 bg-gray-100 rounded w-1/3" />
               <div className="space-y-4 mt-6">
-                {[1,2,3,4].map(i => <div key={i} className="h-12 bg-gray-100 rounded-lg" />)}
+                {[1, 2, 3, 4].map(i => <div key={i} className="h-12 bg-gray-100 rounded-lg" />)}
               </div>
             </div>
           </div>
@@ -103,16 +79,15 @@ export default function ApplicationStatus() {
                   <button
                     key={app.id}
                     onClick={() => setSelectedIdx(idx)}
-                    className={`w-full text-left p-4 rounded-xl border transition-all ${
-                      selectedIdx === idx
-                        ? 'bg-blue-50/50 border-blue-300 shadow-sm'
-                        : 'bg-white border-gray-200 hover:border-gray-300'
-                    }`}
+                    className={`w-full text-left p-4 rounded-xl border transition-all ${selectedIdx === idx
+                      ? 'bg-blue-50/50 border-blue-300 shadow-sm'
+                      : 'bg-white border-gray-200 hover:border-gray-300'
+                      }`}
                   >
                     <h4 className="text-xs font-bold text-gray-400 uppercase">{app.companyName}</h4>
                     <p className="text-xs font-bold text-gray-800 truncate mt-0.5">{app.jobTitle}</p>
                     <span className="text-[10px] text-gray-400 block mt-1">
-                      Status: <span className="font-semibold text-blue-600">{app.status}</span>
+                      Status: <span className="font-semibold text-blue-600 dark:text-blue-300">{app.status}</span>
                     </span>
                   </button>
                 ))}
@@ -134,20 +109,18 @@ export default function ApplicationStatus() {
                   <div className="relative border-l border-gray-200 ml-4 space-y-8 py-2">
                     {stages.map((stage, idx) => (
                       <div key={idx} className="relative pl-8">
-                        <span className={`absolute -left-3 top-0.5 flex items-center justify-center h-6 w-6 rounded-full ring-4 ring-white ${
-                          stage.done ? 'bg-emerald-500 text-white' :
+                        <span className={`absolute -left-3 top-0.5 flex items-center justify-center h-6 w-6 rounded-full ring-4 ring-white ${stage.done ? 'bg-emerald-500 text-white' :
                           stage.current ? 'bg-blue-500 text-white' :
-                          'bg-gray-100 text-gray-400'
-                        }`}>
+                            'bg-gray-100 text-gray-400'
+                          }`}>
                           {stage.done ? <HiOutlineCheck className="h-4 w-4" /> : <HiOutlineClock className="h-4 w-4" />}
                         </span>
                         <div className="space-y-1">
-                          <h4 className={`text-xs font-bold ${
-                            stage.done ? 'text-gray-800' : stage.current ? 'text-blue-600' : 'text-gray-400'
-                          }`}>
+                          <h4 className={`text-xs font-bold ${stage.done ? 'text-gray-800' : stage.current ? 'text-blue-600 dark:text-blue-300' : 'text-gray-400'
+                            }`}>
                             {stage.label}
                           </h4>
-                          <p className="text-[11px] text-gray-500 leading-relaxed">{stage.desc}</p>
+                          <p className="text-[11px] text-gray-500 dark:text-gray-300 leading-relaxed">{stage.desc}</p>
                         </div>
                       </div>
                     ))}
@@ -161,7 +134,7 @@ export default function ApplicationStatus() {
                           <p><span className="font-bold">When:</span> {new Date(interview.scheduledAt).toLocaleString()}</p>
                           <p><span className="font-bold">Type:</span> {interview.type}</p>
                           {interview.meetingLink && (
-                            <p><span className="font-bold">Meeting:</span> <a className="text-blue-600 hover:underline" href={interview.meetingLink} target="_blank" rel="noreferrer">Join interview</a></p>
+                            <p><span className="font-bold">Meeting:</span> <a className="text-blue-600 dark:text-blue-300 hover:underline" href={interview.meetingLink} target="_blank" rel="noreferrer">Join interview</a></p>
                           )}
                           {interview.notes && <p><span className="font-bold">Notes:</span> {interview.notes}</p>}
                         </div>

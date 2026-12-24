@@ -53,7 +53,7 @@ export default function CandidateDashboard() {
       setAppliedJobIds(apps.map(a => a.jobId?.toString()));
 
       const allJobs = Array.isArray(jobsData) ? jobsData : [];
-      
+
       const jobsById = new Map(allJobs.map(job => [String(job.id), job]));
       const matchedJobs = (recommendationPage?.content || [])
         .map(match => {
@@ -199,26 +199,26 @@ export default function CandidateDashboard() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {loading
             ? Array(4).fill(0).map((_, i) => (
-                <div key={i} className="surface p-5 animate-pulse">
-                  <div className="h-10 w-10 rounded-lg bg-gray-100 mb-3" />
-                  <div className="h-3 bg-gray-100 rounded w-2/3 mb-2" />
-                  <div className="h-6 bg-gray-200 rounded w-1/3" />
-                </div>
-              ))
+              <div key={i} className="surface p-5 animate-pulse">
+                <div className="h-10 w-10 rounded-lg bg-gray-100 mb-3" />
+                <div className="h-3 bg-gray-100 rounded w-2/3 mb-2" />
+                <div className="h-6 bg-gray-200 rounded w-1/3" />
+              </div>
+            ))
             : stats.map((stat, idx) => {
-                const Icon = stat.icon;
-                return (
-                  <div key={idx} className="surface p-5 flex flex-col gap-4">
-                    <div className={`h-9 w-9 grid place-items-center rounded-lg border ${stat.color}`}>
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">{stat.label}</p>
-                      <p className="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">{stat.value}</p>
-                    </div>
+              const Icon = stat.icon;
+              return (
+                <div key={idx} className="surface p-5 flex flex-col gap-4">
+                  <div className={`h-9 w-9 grid place-items-center rounded-lg border ${stat.color}`}>
+                    <Icon className="h-6 w-6" />
                   </div>
-                );
-              })}
+                  <div>
+                    <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">{stat.label}</p>
+                    <p className="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">{stat.value}</p>
+                  </div>
+                </div>
+              );
+            })}
         </div>
 
         {/* Content Grid */}
@@ -314,11 +314,10 @@ export default function CandidateDashboard() {
                         <button
                           onClick={() => handleApply(job)}
                           disabled={isApplied}
-                          className={`px-4 py-1.5 text-xs font-bold rounded-lg shadow-sm transition-all ${
-                            isApplied
+                          className={`px-4 py-1.5 text-xs font-bold rounded-lg shadow-sm transition-all ${isApplied
                               ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
                               : 'bg-blue-600 hover:bg-blue-700 text-white'
-                          }`}
+                            }`}
                         >
                           {isApplied ? 'Applied' : 'Apply Now'}
                         </button>
@@ -368,12 +367,11 @@ export default function CandidateDashboard() {
                         <p className="text-xs font-bold text-gray-800 truncate">{app.jobTitle}</p>
                         <p className="text-[10px] text-gray-500">{app.companyName}</p>
                       </div>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border flex-shrink-0 ${
-                        app.status === 'Shortlisted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                        app.status === 'Interviewing' ? 'bg-purple-50 text-purple-700 border-purple-200' :
-                        'bg-blue-50 text-blue-700 border-blue-200'
-                      }`}>
-                        {app.status || 'Applied'}
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border flex-shrink-0 ${app.status === 'Shortlisted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                          app.status === 'Interviewing' ? 'bg-purple-50 text-purple-700 border-purple-200' :
+                            'bg-blue-50 text-blue-700 border-blue-200'
+                        }`}>
+                        {app.status?.replace(/_/g, ' ') || 'Status unavailable'}
                       </span>
                     </div>
                   ))}
@@ -383,7 +381,7 @@ export default function CandidateDashboard() {
 
             {/* Most Recent Application Tracker */}
             {applications.length > 0 && !loading && (
-              <ApplicationTimeline currentStatus={applications[0].status || 'Applied'} />
+              <ApplicationTimeline currentStatus={applications[0].status} />
             )}
 
             {/* Recent Activity Timeline */}

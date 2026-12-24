@@ -43,9 +43,12 @@ public class DataInitializer implements CommandLineRunner {
         @Value("${app.admin.password:}")
         private String adminPassword;
 
+        @Value("${app.environment}")
+        private String environment;
+
         @Override
         public void run(String... args) throws Exception {
-                if (userRepository.count() == 0) {
+                if (!"production".equals(environment) && userRepository.count() == 0) {
                         seedUsersAndJobs();
                         logger.info(">>> Database initialized with default user accounts and jobs!");
                 }

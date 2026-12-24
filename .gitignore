@@ -4,6 +4,7 @@
 !.env.example
 
 # Runtime files
+node_modules/
 uploads/
 backend/uploads/
 frontend/dist/

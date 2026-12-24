@@ -76,6 +76,7 @@ export default function PostJob() {
   const [salary, setSalary] = useState('');
   const [experience, setExperience] = useState('');
   const [type, setType] = useState('Remote');
+  const [employmentType, setEmploymentType] = useState('');
   const [skills, setSkills] = useState('');
   const [description, setDescription] = useState('');
   const [responsibilities, setResponsibilities] = useState([]);
@@ -87,7 +88,7 @@ export default function PostJob() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!title || !location || !salary || !experience || !skills || !description) {
+    if (!title || !location || !salary || !experience || !skills || !description || !employmentType) {
       setToast({ message: 'Please fill in all required fields.', type: 'error' });
       return;
     }
@@ -100,6 +101,7 @@ export default function PostJob() {
         salary,
         experience,
         type,
+        employmentType,
         skills: skills.split(',').map(s => s.trim()).filter(Boolean),
         description,
         responsibilities,
@@ -146,13 +148,14 @@ export default function PostJob() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Job Type</label>
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Work arrangement</label>
                 <select value={type} onChange={e => setType(e.target.value)} className={inputCls}>
                   <option value="Remote">Remote</option>
                   <option value="Hybrid">Hybrid</option>
                   <option value="Onsite">Onsite</option>
                 </select>
               </div>
+              <div><label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Employment type *</label><select required value={employmentType} onChange={e => setEmploymentType(e.target.value)} className={inputCls}><option value="">Select employment type</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Internship">Internship</option><option value="Contract">Contract</option></select></div>
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Location <span className="text-red-500">*</span></label>

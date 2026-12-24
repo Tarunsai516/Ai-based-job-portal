@@ -163,7 +163,7 @@ export default function AdminDashboard() {
 
         </div>
 
-        {/* Database & MySQL Workbench Connection Monitor */}
+        {/* Database connection */}
         <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 text-white p-6 rounded-2xl shadow-xl space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div className="flex items-center space-x-3">
@@ -172,12 +172,12 @@ export default function AdminDashboard() {
               </div>
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <span>Database Engine & MySQL Workbench Integration</span>
+                  <span>Database connection</span>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-500/20 text-blue-300 border border-blue-500/40">
-                    Active Target: MySQL
+                    {dbInfo?.environment || 'Unknown environment'}
                   </span>
                 </h3>
-                <p className="text-xs text-slate-400">Connected database runtime, MySQL Workbench parameters, and driver details.</p>
+                <p className="text-xs text-slate-400">Current backend environment and database driver.</p>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -185,7 +185,7 @@ export default function AdminDashboard() {
                 dbInfo?.status === 'CONNECTED' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
               }`}>
                 <HiOutlineCheckCircle className="h-4 w-4" />
-                <span>{dbInfo?.status || 'MySQL Ready'}</span>
+                <span>{dbInfo?.status || 'Unknown'}</span>
               </span>
             </div>
           </div>
@@ -193,22 +193,22 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-1">
             <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
               <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Database Engine</p>
-              <p className="text-sm font-bold text-slate-200 mt-1 truncate">{dbInfo?.databaseType || 'MySQL Workbench / MySQL'}</p>
+              <p className="text-sm font-bold text-slate-200 mt-1 truncate">{dbInfo?.databaseType || '—'}</p>
             </div>
 
             <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Database Name / Host</p>
-              <p className="text-sm font-bold text-slate-200 mt-1 truncate">{dbInfo?.databaseName || 'talentsync'} @ {dbInfo?.host || 'localhost:3306'}</p>
+              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Database Name</p>
+              <p className="text-sm font-bold text-slate-200 mt-1 truncate">{dbInfo?.databaseName || '—'}</p>
             </div>
 
             <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
               <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">JDBC Driver</p>
-              <p className="text-sm font-bold text-slate-200 mt-1 truncate">{dbInfo?.driverName || 'com.mysql.cj.jdbc.Driver'}</p>
+              <p className="text-sm font-bold text-slate-200 mt-1 truncate">{dbInfo?.driverName || '—'}</p>
             </div>
 
             <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">MySQL Workbench GUI</p>
-              <p className="text-sm font-bold text-emerald-400 mt-1 truncate">Compatible (schema: talentsync)</p>
+              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Database version</p>
+              <p className="text-sm font-bold text-emerald-400 mt-1 truncate">{dbInfo?.productVersion || '—'}</p>
             </div>
           </div>
         </div>

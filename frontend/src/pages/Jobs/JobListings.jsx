@@ -13,11 +13,11 @@ import { useAuth } from '../../context/AuthContext';
 import { HiOutlineCheckCircle, HiOutlineBriefcase, HiOutlineSparkles } from 'react-icons/hi';
 
 const STATUS_COLORS = {
-  Applied:      'bg-blue-50 text-blue-700 border-blue-100',
-  Shortlisted:  'bg-emerald-50 text-emerald-700 border-emerald-100',
+  Applied: 'bg-blue-50 text-blue-700 border-blue-100',
+  Shortlisted: 'bg-emerald-50 text-emerald-700 border-emerald-100',
   Interviewing: 'bg-purple-50 text-purple-700 border-purple-100',
-  Rejected:     'bg-red-50 text-red-600 border-red-100',
-  Offered:      'bg-amber-50 text-amber-700 border-amber-100',
+  Rejected: 'bg-red-50 text-red-600 border-red-100',
+  Offered: 'bg-amber-50 text-amber-700 border-amber-100',
 };
 
 export default function JobListings() {
@@ -34,6 +34,7 @@ export default function JobListings() {
   // Filters State
   const [filters, setFilters] = useState({
     types: [],
+    employmentTypes: [],
     experience: [],
     location: '',
     aiOnly: false
@@ -68,7 +69,7 @@ export default function JobListings() {
   const handleApply = async (job) => {
     const stringJobId = job.id.toString();
     if (appliedJobs.includes(stringJobId)) return;
-    
+
     try {
       await applicationService.apply({
         jobId: stringJobId,
@@ -112,14 +113,15 @@ export default function JobListings() {
 
     const matchesType =
       filters.types.length === 0 || filters.types.includes(job.type);
+    const matchesEmploymentType = filters.employmentTypes.length === 0 || filters.employmentTypes.includes(job.employmentType);
 
     let matchesExp = true;
     if (filters.experience.length > 0) {
       const expLower = (job.experience || '').toLowerCase();
       matchesExp = filters.experience.some((level) => {
         if (level === 'Senior') return expLower.includes('5+') || expLower.includes('6+');
-        if (level === 'Mid')    return expLower.includes('3+') || expLower.includes('4+');
-        if (level === 'Entry')  return expLower.includes('1+') || expLower.includes('2+');
+        if (level === 'Mid') return expLower.includes('3+') || expLower.includes('4+');
+        if (level === 'Entry') return expLower.includes('1+') || expLower.includes('2+');
         return true;
       });
     }
@@ -127,7 +129,7 @@ export default function JobListings() {
     const match = matchScores.get(String(job.id));
     const matchesAI = !filters.aiOnly || Boolean(match && match.overallScore >= 50);
 
-    return matchesSearch && matchesLocation && matchesType && matchesExp && matchesAI;
+    return matchesSearch && matchesLocation && matchesType && matchesExp && matchesAI && matchesEmploymentType;
   });
 
   const jobsWithScores = filteredJobs.map(job => ({
@@ -137,25 +139,25 @@ export default function JobListings() {
   }));
 
   // ── Tab split ────────────────────────────────────────────────────────────────
-  const openJobs    = jobsWithScores.filter(j => !appliedJobs.includes(String(j.id)));
-  const appliedList = jobsWithScores.filter(j =>  appliedJobs.includes(String(j.id)));
+  const openJobs = jobsWithScores.filter(j => !appliedJobs.includes(String(j.id)));
+  const appliedList = jobsWithScores.filter(j => appliedJobs.includes(String(j.id)));
 
-  const displayedJobs = activeTab === 'open'    ? openJobs
-                      : activeTab === 'applied' ? appliedList
-                      : jobsWithScores;
+  const displayedJobs = activeTab === 'open' ? openJobs
+    : activeTab === 'applied' ? appliedList
+      : jobsWithScores;
 
   // Map job ID → application for status display
   const appByJobId = new Map(applications.map(a => [String(a.jobId), a]));
 
   const tabs = [
-    { id: 'all',     label: 'All Jobs',    icon: HiOutlineSparkles,    count: jobsWithScores.length },
-    { id: 'open',    label: 'Not Applied', icon: HiOutlineBriefcase,   count: openJobs.length },
-    { id: 'applied', label: 'Applied',     icon: HiOutlineCheckCircle, count: appliedList.length },
+    { id: 'all', label: 'All Jobs', icon: HiOutlineSparkles, count: jobsWithScores.length },
+    { id: 'open', label: 'Not Applied', icon: HiOutlineBriefcase, count: openJobs.length },
+    { id: 'applied', label: 'Applied', icon: HiOutlineCheckCircle, count: appliedList.length },
   ];
 
   return (
     <DashboardLayout>
-      
+
       {/* Toast Notification */}
       {toast && (
         <Toast
@@ -166,7 +168,7 @@ export default function JobListings() {
       )}
 
       <div className="space-y-6">
-        
+
         {/* Search Header */}
         <div className="space-y-5">
           <div>
@@ -191,21 +193,19 @@ export default function JobListings() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
-                    active
-                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white'
-                  }`}
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${active
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white'
+                    }`}
                 >
                   <Icon className="h-3.5 w-3.5 flex-shrink-0" />
                   <span>{tab.label}</span>
-                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                    active
-                      ? tab.id === 'applied' ? 'bg-emerald-100 text-emerald-700'
-                      : tab.id === 'open'    ? 'bg-blue-100 text-blue-700'
-                      :                        'bg-slate-100 text-slate-600'
-                      : 'bg-slate-200 dark:bg-slate-600 text-slate-500 dark:text-slate-300'
-                  }`}>
+                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${active
+                    ? tab.id === 'applied' ? 'bg-emerald-100 text-emerald-700'
+                      : tab.id === 'open' ? 'bg-blue-100 text-blue-700'
+                        : 'bg-slate-100 text-slate-600'
+                    : 'bg-slate-200 dark:bg-slate-600 text-slate-500 dark:text-slate-300'
+                    }`}>
                     {tab.count}
                   </span>
                 </button>
@@ -216,7 +216,7 @@ export default function JobListings() {
 
         {/* Content Body */}
         <div className="flex flex-col md:flex-row gap-6 items-start">
-          
+
           {/* Filters - Left panel for desktop */}
           <div className="hidden md:block w-72 flex-shrink-0">
             <FilterSidebar filters={filters} setFilters={setFilters} />
@@ -322,7 +322,7 @@ export default function JobListings() {
                       message="Try adjusting your sliders, removing the AI toggle, or searching for other tech keywords."
                       actionText="Reset Filters"
                       onAction={() =>
-                        setFilters({ types: [], experience: [], location: '', aiOnly: false })
+                        setFilters({ types: [], employmentTypes: [], experience: [], location: '', aiOnly: false })
                       }
                     />
                   )

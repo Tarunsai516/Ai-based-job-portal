@@ -93,7 +93,7 @@ public class SecurityConfig {
                     .requestMatchers("/actuator/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/jobs", "/api/jobs/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/skills", "/api/skills/**").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/system", "/api/system/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/system/database-info").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
                     .requestMatchers("/api/audit/**").hasRole("ADMIN")

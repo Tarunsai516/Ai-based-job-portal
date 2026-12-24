@@ -76,7 +76,7 @@ export default function ManageJobs() {
 
         {loading ? (
           <div className="surface overflow-hidden divide-y divide-slate-100">
-            {[1,2,3].map(i => (
+            {[1, 2, 3].map(i => (
               <div key={i} className="p-6 flex justify-between items-center animate-pulse">
                 <div className="flex space-x-3">
                   <div className="h-12 w-12 bg-gray-100 rounded-lg" />
@@ -103,7 +103,7 @@ export default function ManageJobs() {
           <div className="surface overflow-hidden">
             <div className="min-w-full divide-y divide-gray-100">
               {jobs.map((job) => (
-                <div key={job.id} className="p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:bg-slate-50 transition-colors">
+                <div key={job.id} className="p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                   <div className="flex items-center space-x-3">
                     <span className="text-3xl p-2 bg-gray-50 border border-gray-100 rounded-lg select-none">
                       {job.companyLogo || '🏢'}

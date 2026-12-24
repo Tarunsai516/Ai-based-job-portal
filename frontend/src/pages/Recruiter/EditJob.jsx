@@ -75,6 +75,7 @@ export default function EditJob() {
   const [salary, setSalary] = useState('');
   const [experience, setExperience] = useState('');
   const [type, setType] = useState('Remote');
+  const [employmentType, setEmploymentType] = useState('');
   const [skills, setSkills] = useState('');
   const [description, setDescription] = useState('');
   const [responsibilities, setResponsibilities] = useState([]);
@@ -92,6 +93,7 @@ export default function EditJob() {
         setSalary(job.salary || '');
         setExperience(job.experience || '');
         setType(job.type || 'Remote');
+        setEmploymentType(job.employmentType || '');
         setSkills((job.skills || []).join(', '));
         setDescription(job.description || '');
         setResponsibilities(Array.isArray(job.responsibilities) ? job.responsibilities : []);
@@ -107,7 +109,7 @@ export default function EditJob() {
     setLoading(true);
     try {
       await jobService.update(id, {
-        title, location, salary, experience, type,
+        title, location, salary, experience, type, employmentType: employmentType || null,
         skills: skills.split(',').map(s => s.trim()).filter(Boolean),
         description,
         responsibilities,
@@ -129,7 +131,7 @@ export default function EditJob() {
         <div className="max-w-3xl mx-auto animate-pulse space-y-4">
           <div className="h-6 bg-gray-200 rounded w-1/4" />
           <div className="bg-white border border-gray-200 rounded-xl p-8 space-y-4">
-            {[1,2,3,4,5].map(i => <div key={i} className="h-10 bg-gray-100 rounded" />)}
+            {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-10 bg-gray-100 rounded" />)}
           </div>
         </div>
       </DashboardLayout>
@@ -169,13 +171,14 @@ export default function EditJob() {
                 <input type="text" required value={title} onChange={e => setTitle(e.target.value)} className={inputCls} />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Job Type</label>
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Work arrangement</label>
                 <select value={type} onChange={e => setType(e.target.value)} className={inputCls}>
                   <option value="Remote">Remote</option>
                   <option value="Hybrid">Hybrid</option>
                   <option value="Onsite">Onsite</option>
                 </select>
               </div>
+              <div><label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Employment type</label><select value={employmentType} onChange={e => setEmploymentType(e.target.value)} className={inputCls}><option value="" disabled>Not specified</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Internship">Internship</option><option value="Contract">Contract</option></select></div>
               <div>
                 <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300">Location</label>
                 <input type="text" required value={location} onChange={e => setLocation(e.target.value)} className={inputCls} />
